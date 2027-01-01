@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Hyva\CompatModuleFallback\Model\CompatModuleRegistry">
+        <arguments>
+            <argument name="compatModules" xsi:type="array">
+                <item name="hyva-magento2-infrangible-catalog-product-unit-price" xsi:type="array">
+                    <item name="original_module" xsi:type="string">Infrangible_CatalogProductUnitPrice</item>
+                    <item name="compat_module" xsi:type="string">Infrangible_CatalogProductUnitPriceHyva</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Block\Product\Price">
+        <plugin name="infrangible_catalogproductunitpricehyva" type="Infrangible\CatalogProductUnitPriceHyva\Plugin\Catalog\Block\Product\Price"/>
+    </type>
+</config>
